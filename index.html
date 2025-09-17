@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BICSL Professional Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #4CAF50, #2196F3);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .ai-assistant-btn {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .ai-assistant-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            height: fit-content;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+
+        .progress-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            border-radius: 5px;
+            transition: width 0.3s ease;
+        }
+
+        .badges-section {
+            margin-bottom: 2rem;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .badge.earned {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .badge.locked {
+            background: #f5f5f5;
+            color: #999;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .badge-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            text-decoration: none;
+            color: #555;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #4CAF50, #2196F3);
+            color: white;
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .module-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .module-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+            transform: scale(0);
+        }
+
+        .module-card:hover::before {
+            transform: scale(1);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .module-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .module-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-description {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .module-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .ai-chat.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            padding: 1rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            padding: 0.8rem 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: #e3f2fd;
+            align-self: flex-end;
+        }
+
+        .message.ai {
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            align-self: flex-start;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            outline: none;
+        }
+
+        .chat-input button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .assessment-section {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .options {
+            margin-top: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: #f0f0f0;
+        }
+
+        .floating-ai {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #FF6B6B, #4ECDC4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .floating-ai:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .ai-chat {
+                width: 90vw;
+                right: 5vw;
+                height: 70vh;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">BICSL</div>
+                <div class="logo-text">Professional Learning Platform</div>
+            </div>
+            <div class="user-info">
+                <button class="ai-assistant-btn" onclick="toggleAI()">🤖 AI Assistant</button>
+                <div class="user-profile">Welcome, Dr. Ahmed</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="progress-section">
+                <h3 class="progress-title">Overall Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 65%"></div>
+                </div>
+                <small>65% Complete</small>
+            </div>
+
+            <div class="badges-section">
+                <h3 class="progress-title">Achievement Badges</h3>
+                <div class="badges-grid">
+                    <div class="badge earned" onclick="showBadgeInfo('Hand Hygiene Master')">
+                        <div class="badge-icon">🧼</div>
+                        <div class="badge-name">Hand Hygiene Master</div>
+                    </div>
+                    <div class="badge earned" onclick="showBadgeInfo('PPE Expert')">
+                        <div class="badge-icon">🥽</div>
+                        <div class="badge-name">PPE Expert</div>
+                    </div>
+                    <div class="badge earned" onclick="showBadgeInfo('Safety Champion')">
+                        <div class="badge-icon">🛡️</div>
+                        <div class="badge-name">Safety Champion</div>
+                    </div>
+                    <div class="badge locked" onclick="showBadgeInfo('Fit Test Pro')">
+                        <div class="badge-icon">😷</div>
+                        <div class="badge-name">Fit Test Pro</div>
+                    </div>
+                    <div class="badge locked" onclick="showBadgeInfo('Spill Response')">
+                        <div class="badge-icon">🧽</div>
+                        <div class="badge-name">Spill Response</div>
+                    </div>
+                    <div class="badge locked" onclick="showBadgeInfo('PAPR Specialist')">
+                        <div class="badge-icon">🌬️</div>
+                        <div class="badge-name">PAPR Specialist</div>
+                    </div>
+                    <div class="badge locked" onclick="showBadgeInfo('Trainer Certified')">
+                        <div class="badge-icon">🎓</div>
+                        <div class="badge-name">Trainer Certified</div>
+                    </div>
+                    <div class="badge locked" onclick="showBadgeInfo('Master Instructor')">
+                        <div class="badge-icon">👨‍🏫</div>
+                        <div class="badge-name">Master Instructor</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active" onclick="showSection('modules')">
+                            📚 Learning Modules
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('assessment')">
+                            📝 Assessments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('progress')">
+                            📊 Progress Tracking
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="showSection('certificates')">
+                            🏆 Certificates
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-area" id="content-area">
+            <div class="module-header">
+                <h1 class="module-title">BICSL Training Modules</h1>
+                <div>Saudi Ministry of Health - GDIPC</div>
+            </div>
+
+            <div class="modules-grid" id="modules-section">
+                <div class="module-card" onclick="openModule('hand-hygiene')">
+                    <div class="module-icon">🧼</div>
+                    <h3 class="module-name">Hand Hygiene (HH)</h3>
+                    <p class="module-description">Learn the 5 moments of hand hygiene and proper techniques for alcohol-based hand rubs and soap & water washing.</p>
+                    <div class="module-progress">
+                        <span>✅ Completed</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('ppe')">
+                    <div class="module-icon">🥽</div>
+                    <h3 class="module-name">Personal Protective Equipment</h3>
+                    <p class="module-description">Master proper donning and doffing procedures for gowns, masks, respirators, goggles, and gloves.</p>
+                    <div class="module-progress">
+                        <span>✅ Completed</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('spill-kit')">
+                    <div class="module-icon">🧽</div>
+                    <h3 class="module-name">Spill Kit Management</h3>
+                    <p class="module-description">Handle biological spills safely with proper PPE, containment, and decontamination procedures.</p>
+                    <div class="module-progress">
+                        <span>🔄 In Progress</span>
+                        <span>75%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('needle-safety')">
+                    <div class="module-icon">💉</div>
+                    <h3 class="module-name">Needle Stick Injury Prevention</h3>
+                    <p class="module-description">Prevent needle stick injuries and learn proper post-exposure procedures and safe injection practices.</p>
+                    <div class="module-progress">
+                        <span>🔄 In Progress</span>
+                        <span>60%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('precautions')">
+                    <div class="module-icon">🛡️</div>
+                    <h3 class="module-name">Transmission-Based Precautions</h3>
+                    <p class="module-description">Understand contact, droplet, and airborne precautions for different types of infectious diseases.</p>
+                    <div class="module-progress">
+                        <span>⏳ Not Started</span>
+                        <span>0%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('fit-test')">
+                    <div class="module-icon">😷</div>
+                    <h3 class="module-name">Respirator Fit Testing</h3>
+                    <p class="module-description">Learn qualitative and quantitative fit testing procedures for N95 respirators and proper seal checking.</p>
+                    <div class="module-progress">
+                        <span>⏳ Not Started</span>
+                        <span>0%</span>
+                    </div>
+                </div>
+
+                <div class="module-card" onclick="openModule('papr')">
+                    <div class="module-icon">🌬️</div>
+                    <h3 class="module-name">Powered Air Purifying Respirator</h3>
+                    <p class="module-description">Master PAPR assembly, airflow checks, proper donning/doffing, and maintenance procedures.</p>
+                    <div class="module-progress">
+                        <span>⏳ Not Started</span>
+                        <span>0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="assessment-section" id="assessment-section" style="display: none;">
+                <h2>Module Assessment</h2>
+                <div class="question-card">
+                    <h3>Question 1: What are the 5 moments of hand hygiene?</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a">
+                            Before patient contact, before aseptic procedure, after body fluid exposure, after patient contact, after touching patient surroundings
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            Before work, during procedures, after procedures, before break, after work
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            Before gloves, after gloves, before mask, after mask, before gown
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="floating-ai" onclick="toggleAI()">🤖</div>
+
+    <div class="ai-chat" id="ai-chat">
+        <div class="chat-header">
+            <div>🤖 BICSL AI Assistant</div>
+            <button onclick="toggleAI()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">×</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message ai">
+                Hello! I'm your BICSL AI Assistant. I can help you with:
+                <br><br>
+                • Understanding infection control procedures
+                <br>• Answering questions about PPE usage
+                <br>• Explaining hand hygiene techniques
+                <br>• Providing assessment preparation
+                <br>• Clarifying module content
+                <br><br>
+                What would you like to learn about today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Ask me anything about BICSL training..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        let chatHistory = [];
+
+        function toggleAI() {
+            const aiChat = document.getElementById('ai-chat');
+            aiChat.classList.toggle('active');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const messages = document.getElementById('chat-messages');
+            
+            if (input.value.trim() === '') return;
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = input.value;
+            messages.appendChild(userMessage);
+            
+            // Add AI response
+            setTimeout(() => {
+                const aiResponse = generateAIResponse(input.value);
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai';
+                aiMessage.innerHTML = aiResponse;
+                messages.appendChild(aiMessage);
+                messages.scrollTop = messages.scrollHeight;
+            }, 1000);
+            
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function generateAIResponse(question) {
+            const responses = {
+                'hand hygiene': '🧼 <strong>Hand Hygiene Best Practices:</strong><br><br>The 5 moments are:<br>1. Before touching a patient<br>2. Before clean/aseptic procedures<br>3. After body fluid exposure risk<br>4. After touching a patient<br>5. After touching patient surroundings<br><br>Use alcohol-based hand rub for 20-30 seconds, or soap and water for 40-60 seconds when hands are visibly soiled.',
+                'ppe': '🥽 <strong>PPE Guidelines:</strong><br><br>Proper sequence for donning:<br>1. Gown<br>2. Mask/Respirator<br>3. Eye protection<br>4. Gloves<br><br>For doffing (reverse order):<br>1. Gloves<br>2. Eye protection<br>3. Gown<br>4. Mask/Respirator<br><br>Always perform hand hygiene between steps!',
+                'spill': '🧽 <strong>Spill Management:</strong><br><br>For blood spills:<br>1. Don appropriate PPE<br>2. Control access to area<br>3. Use spill kit with absorbent granules<br>4. Apply chlorine disinfectant (5000 ppm)<br>5. Dispose in yellow biohazard bag<br>6. Perform hand hygiene<br><br>Remember: Different spill types require different approaches!',
+                'needle': '💉 <strong>Needle Safety:</strong><br><br>Prevention measures:<br>• Never recap needles<br>• Dispose immediately in sharps container<br>• Use safety devices when available<br>• Keep focus on task<br><br>If injury occurs:<br>1. Stop procedure immediately<br>2. Encourage bleeding<br>3. Clean with soap and water<br>4. Report immediately<br>5. Seek post-exposure evaluation'
+            };
+            
+            const lowerQuestion = question.toLowerCase();
+            for (let key in responses) {
+                if (lowerQuestion.includes(key)) {
+                    return responses[key];
+                }
+            }
+            
+            return '🤖 I can help you with BICSL training topics including hand hygiene, PPE, spill management, needle safety, transmission precautions, fit testing, and PAPR usage. Could you please ask about a specific topic?';
+        }
+
+        function showSection(sectionName) {
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide sections
+            const modulesSection = document.getElementById('modules-section');
+            const assessmentSection = document.getElementById('assessment-section');
+            
+            if (sectionName === 'modules') {
+                modulesSection.style.display = 'grid';
+                assessmentSection.style.display = 'none';
+            } else if (sectionName === 'assessment') {
+                modulesSection.style.display = 'none';
+                assessmentSection.style.display = 'block';
+            }
+        }
+
+        function openModule(moduleId) {
+            alert(`Opening ${moduleId} module. In a full implementation, this would navigate to detailed module content with interactive lessons, videos, and practice exercises.`);
+        }
+
+        function showBadgeInfo(badgeName) {
+            const badgeDescriptions = {
+                'Hand Hygiene Master': 'Completed hand hygiene module with 100% score on assessment.',
+                'PPE Expert': 'Mastered proper PPE donning and doffing procedures.',
+                'Safety Champion': 'Completed 3 safety-related modules with excellence.',
+                'Fit Test Pro': 'Successfully completed respirator fit testing certification.',
+                'Spill Response': 'Demonstrated competency in biological spill management.',
+                'PAPR Specialist': 'Certified in PAPR operation and maintenance.',
+                'Trainer Certified': 'Qualified to train other healthcare workers.',
+                'Master Instructor': 'Advanced certification for training other trainers.'
+            };
+            
+            alert(`🏆 ${badgeName}\n\n${badgeDescriptions[badgeName] || 'Complete the related modules to earn this badge!'}`);
+        }
+
+        // Initialize with welcome message
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate progress updates
+            setTimeout(() => {
+                updateProgress();
+            }, 1000);
+        });
+
+        function updateProgress() {
+            // This would be connected to actual learning progress in a real system
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const currentWidth = parseInt(bar.style.width);
+                if (currentWidth < 100) {
+                    bar.style.width = Math.min(currentWidth + 5, 100) + '%';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
